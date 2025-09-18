@@ -2,9 +2,10 @@
 # libraries
 jewel = "0.27.0"
 junit = "4.13.2"
+compose = "1.9.0"
 
 # plugins
-intelliJPlatform = "2.5.0"
+intelliJPlatform = "2.9.0"
 kotlin = "2.1.10"  # aligned with IJP 251
 
 [libraries]
@@ -18,3 +19,4 @@ kotlin-gradlePlugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", ve
 intelliJPlugin = { id = "org.jetbrains.intellij.platform", version.ref = "intelliJPlatform" }
 intelliJModule = { id = "org.jetbrains.intellij.platform.module", version.ref = "intelliJPlatform" }
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+composePlugin = { id = "org.jetbrains.compose", version.ref = "compose" }

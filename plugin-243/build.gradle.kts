@@ -4,6 +4,7 @@ plugins {
   id("ijp-plugin-base")
   alias(libs.plugins.composeCompiler)
   alias(libs.plugins.intelliJPlugin)
+  alias(libs.plugins.composePlugin)
 }
 
 val pluginProperties = Properties()
@@ -24,11 +25,20 @@ repositories {
   intellijPlatform { defaultRepositories() }
 }
 
+configurations.implementation {
+  exclude("org.jetbrains.kotlinx", module = "kotlinx-coroutines-core")
+  exclude("org.jetbrains.kotlinx", module = "kotlinx-coroutines-core-jvm")
+  exclude("org.jetbrains.kotlin")
+  exclude(group = "org.jetbrains.runtime", module = "jbr-api")
+}
+
 dependencies {
   implementation(libs.jewel.ideLafBridge)
   implementation(projects.core)
 
   testImplementation(libs.junit)
+
+  implementation(compose.desktop.currentOs)
 
   intellijPlatform {
     create(
@@ -39,7 +49,7 @@ dependencies {
     pluginVerifier()
     zipSigner()
 
-    pluginModule(projects.core)
+    pluginComposedModule(projects.core)
   }
 }
 

@@ -38,7 +38,7 @@ dependencies {
     pluginVerifier()
     zipSigner()
 
-    pluginModule(projects.core)
+    pluginComposedModule(projects.core)
 
     // Add dependency on Compose and Jewel modules
     bundledModule("intellij.platform.jewel.foundation")
